@@ -1,3 +1,9 @@
+/**
+ * Paso 1 Implementacion (Abraham/Raul)
+ */
+
+package riego;
+
 public class RiegoInvernadero {
 
     public static String recomendarRiego(double humedad, double temperatura, boolean previsionLluvia, int hora) {
@@ -5,7 +11,7 @@ public class RiegoInvernadero {
         if (humedad < 0 || humedad > 100 || hora < 0 || hora > 23) {
             return "error";
         }
-        
+
         boolean enFranjaInsolacion = (hora >= 12 && hora < 16);
 
         if (humedad < 10 && enFranjaInsolacion) {
