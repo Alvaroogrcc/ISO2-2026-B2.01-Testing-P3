@@ -146,6 +146,7 @@ D1 = comprobación de error, D2 = Crítico, D3 = Drenaje, D4 = No Regar, D5 = `i
 D0 es `hora>=12 && hora<16` (da el valor de `enFranja`). ✓ marca las filas elegidas.
 
 ### D0 = A: hora≥12, B: hora<16
+Elegimos 3 filas (la base `TT` y una por condición). La fila `FF` es imposible: no existe una hora que sea a la vez menor que 12 y mayor o igual que 16.
 
 | A | B | A∧B | Dominante | |
 |---|---|---|---|---|
@@ -155,6 +156,7 @@ D0 es `hora>=12 && hora<16` (da el valor de `enFranja`). ✓ marca las filas ele
 | T | T | T | A, B | ✓ |
 
 ### D1 = A: hum<0, B: hum>100, C: hora<0, D: hora>23
+Elegimos 4 + 1 = 5 filas: la base `FFFF` (todo falso) y las cuatro filas con un único verdadero.
 
 | A | B | C | D | ∨ | Dominante | |
 |---|---|---|---|---|---|---|
@@ -176,6 +178,7 @@ D0 es `hora>=12 && hora<16` (da el valor de `enFranja`). ✓ marca las filas ele
 | T | T | T | T | T | A, B, C, D | ✕ |
 
 ### D2 = A: hum<10, B: enFranja (A∧B)
+D2, D3 y D4 tienen la misma tabla y elegimos las mismas tres filas: la base `TT` y las que cambian una sola condición. La fila `FF` es posible pero se deja en blanco, porque tiene las dos condiciones como dominantes y no aporta nada nuevo.
  
 | A | B | A∧B | Dominante | |
 |---|---|---|---|---|
@@ -203,6 +206,7 @@ D0 es `hora>=12 && hora<16` (da el valor de `enFranja`). ✓ marca las filas ele
 | F | F | F | A, B | |
 
 ### D6 = A: hum<20, B: temp>25, C: ¬lluvia
+Las filas que se diferencian de la base en una sola condición son `FTT` (A), `TFT` (B) y `TTF` (C).
 
 | A | B | C | ∧ | Dominante | |
 |---|---|---|---|---|---|
@@ -218,6 +222,7 @@ D0 es `hora>=12 && hora<16` (da el valor de `enFranja`). ✓ marca las filas ele
 C no se puede probar: con hum<20 y lluvia = V, D4 ya devolvió "No Regar" antes de llegar a D6.
 
 ### D7 = A: hum≥20, B: hum≤40, C: temp>25, D: ¬lluvia
+Las filas de una sola condición cambiada son `FTTT` (A), `TFTT` (B), `TTFT` (C) y `TTTF` (D).
 
 | A | B | C | D | ∧ | Dominante | |
 |---|---|---|---|---|---|---|
@@ -241,6 +246,8 @@ C no se puede probar: con hum<20 y lluvia = V, D4 ya devolvió "No Regar" antes 
 A no se puede probar: con hum<20, temp>25 y sin lluvia, D6 ya devolvió "Riego Intenso". D solo se puede probar con humedad = 40.
 
 ### Suite MC/DC consolidada (16 casos)
+En total hemos elegido 24 filas (✓): D0 (3) + D1 (5) + D2 (3) + D3 (3) + D4 (3) + D6 (3) + D7 (4).
+Como un mismo caso de prueba pasa por varias decisiones seguidas, puede cumplir filas de varias a la vez. Por eso las 24 filas se cubren con 16 casos.
 
 | # | hum | temp | lluvia | hora | Esperado | Cubre |
 |---|---|---|---|---|---|---|
