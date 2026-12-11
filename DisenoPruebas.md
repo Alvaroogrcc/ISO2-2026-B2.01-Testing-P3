@@ -73,8 +73,7 @@ Las variables de entrada que se deben probar en el método `recomendarRiego()` s
 | 21 | 999 | 15 | F | 999 | error |
 
 ## Apartado 7. Pairwise (294 casos)
-
-El pairwise se hace con los valores de clase de equivalencia. Los dos parámetros con más clases (humedad: 7, hora: 5) determinan el tamaño: 7 · 5 = 35 casos. Cada caso combina una humedad con una hora, y los otros dos parámetros se van alternando:
+Las dos variables con más clases de equivalencia son humedad, con 7 clases, y hora, con 5 clases, por lo que el mínimo es 7 × 5 = 35 casos. Cada fila combina una clase de humedad con una de hora. Las otras dos variables, temperatura y previsionLluvia, se alternan entre sus clases, de modo que cada una aparezca junto a varias clases de las dos variables principales.
  
 - Humedad (CE): -10, 1, 15, 30, 50, 80, 150
 - Hora (CE): -5, 1, 13, 17, 30
