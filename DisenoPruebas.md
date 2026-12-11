@@ -122,6 +122,12 @@ Temperaturas: 1=-4, 2=4, 3=5, 4=15, 5=25, 6=26, 7=30, 8=999. En cada celda, el n
 
 ## Apartado 8. Cobertura de decisiones (8 casos)
 
+### Cómo hemos obtenido los casos
+ 
+La cobertura de decisiones exige que **cada `if` del método se evalúe a verdadero y a falso al menos una vez**. Para entenderlo tenemos que ver la estructura del código: son muchas decisiones seguidas y casi todas terminan en un `return`. Si una decisión da verdadero, el método sale y las siguientes ya no se evalúan.
+Cada una de las 7 decisiones necesita su propio caso para que sea verdadero, porque ese caso sale por ahí y ya no puede hacer verdadera ninguna otra.
+Hace falta un caso adicional en el que ninguna decisión se cumpla, para que todas valgan falso (el `return` final).
+
 D1 = comprobación de error, D2 = Crítico, D3 = Drenaje, D4 = No Regar, D5 = `if (enFranja)`, D6 = Intenso, D7 = Ligero.
 
 | # | humedad | temp | lluvia | hora | Decisión | Esperado |
