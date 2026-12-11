@@ -14,6 +14,24 @@ recomendarRiego(humedad, temperatura, previsionLluvia, hora):
   si 20<=humedad<=40 y temperatura>25 y no lluvia → "Riego Ligero"
   devolver "Sin Acción"
 ```
+## Apartado 2. Identificar las unidades de prueba
+
+La unidad de prueba es el método `recomendarRiego()`, ya que contiene la lógica principal del sistema de riego y decide qué acción realizar según los valores recibidos.
+
+**Unidad de prueba:**
+- Método: `recomendarRiego(humedad, temperatura, previsionLluvia, hora)`.
+- Tipo de prueba: pruebas unitarias.
+
+## Apartado 3. Identificar las variables que se deben tener en cuenta
+
+Las variables de entrada que se deben probar en el método `recomendarRiego()` son:
+
+| Variable | Tipo | Descripción |
+|---|---|---|
+| humedad | Entero(int) | Porcentaje de humedad del suelo (0-100). |
+| temperatura | Numérico(int) | Temperatura ambiente. |
+| previsionLluvia | Booleano(boolean) | Indica si hay lluvia (true/false). |
+| hora | Entero(int) | Horas del día desde la 0 a las 23,para determinar si está dentro de la franja de 12:00 a 16:00. |
 
 ## Apartado 4. Valores de prueba
 
